@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- SEO Meta Tags -->
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Be Tough - Rogue-Like FPS - Play Free Online</title>
+    <meta name="description" content="Rogue-like FPS: survive hordes of sinners, become the Judge, and thrive.">
+    <meta name="keywords" content="Be Tough, FPS, Roguelike, PSX, Gothic, play in browser, indie fps">
+    <meta name="author" content="Francologic">
+    <meta name="theme-color" content="#FF6B35">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://be-tough.online">
+    
+    <!-- Open Graph / Facebook -->
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://be-tough.online">
+    <meta property="og:title" content="Be Tough - Rogue-Like FPS">
+    <meta property="og:description" content="Rogue-like FPS: survive hordes of sinners, become the Judge, and thrive.">
+    <meta property="og:image" content="/assets/icon.svg">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    <meta property="og:site_name" content="Be Tough Online">
+    
+    <!-- Twitter -->
+    <meta property="twitter:card" content="summary_large_image">
+    <meta property="twitter:url" content="https://be-tough.online">
+    <meta property="twitter:title" content="Be Tough - Rogue-Like FPS">
+    <meta property="twitter:description" content="Rogue-like FPS: survive hordes of sinners, become the Judge, and thrive.">
+    <meta property="twitter:image" content="/assets/icon.svg">
+    
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="/assets/icon.svg">
+    <link rel="apple-touch-icon" sizes="180x180" href="/assets/icon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="/assets/icon.svg">
+    <link rel="icon" type="image/png" sizes="16x16" href="/assets/icon.svg">
+    <link rel="manifest" href="/site.webmanifest">
+    
+    <!-- Schema.org markup for Google -->
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoGame",
+        "name": "Be Tough",
+        "description": "Be Tough blends classic PSX-style FPS feel with modern rogue-like progression. Become the Judge of Sinners, endure relentless waves, and hunt the legendary sinner as you grow stronger each run.",
+        "url": "https://be-tough.online",
+        "image": "/assets/icon.svg",
+        "genre": ["FPS", "Roguelike", "Action"],
+        "gamePlatform": "Web Browser",
+        "applicationCategory": "Game",
+        "operatingSystem": "Any",
+        "offers": {
+            "@type": "Offer",
+            "price": "0",
+            "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+            "@type": "AggregateRating",
+            "ratingValue": "5.0",
+            "ratingCount": "1"
+        }
+    }
+    </script>
+    
+    <!-- CSS Libraries -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind Config -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        'inter': ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        'poki': {
+                            'primary': '#FF6B35',
+                            'secondary': '#004E89', 
+                            'accent': '#1A659E',
+                            'light': '#F7F9FC',
+                            'dark': '#1C1C1E',
+                            'gray': '#6B7280'
+                        }
+                    },
+                    animation: {
+                        'fade-in': 'fadeIn 0.6s ease-in-out',
+                        'slide-up': 'slideUp 0.6s ease-out',
+                        'bounce-slow': 'bounce 3s infinite',
+                        'pulse-slow': 'pulse 3s infinite',
+                    },
+                    keyframes: {
+                        fadeIn: {
+                            '0%': { opacity: '0' },
+                            '100%': { opacity: '1' },
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(20px)', opacity: '0' },
+                            '100%': { transform: 'translateY(0)', opacity: '1' },
+                        },
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Poki-style custom styles */
+        .game-container {
+            background: #1a1a1a;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        
+        .ad-placeholder {
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            border: 2px dashed #d1d5db;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #9ca3af;
+            font-weight: 500;
+        }
+        
+        .hover-scale {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .hover-scale:hover {
+            transform: scale(1.05);
+        }
+        
+        .nav-shadow {
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+        }
+        
+        .game-info-card {
+            background: white;
+            border-radius: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+        
+        /* Loading animations */
+        .detective-loading {
+            animation: detectiveMove 3s ease-in-out infinite;
+        }
+        
+        @keyframes detectiveMove {
+            0%, 100% { transform: translateX(0) rotate(0deg); }
+            25% { transform: translateX(10px) rotate(2deg); }
+            75% { transform: translateX(-10px) rotate(-2deg); }
+        }
+        
+        .progress-gradient {
+            background: linear-gradient(90deg, #FF6B35, #1A659E, #004E89);
+            background-size: 400% 100%;
+            animation: progressShine 2s linear infinite;
+        }
+        
+        @keyframes progressShine {
+            0% { background-position: 100% 0; }
+            100% { background-position: -100% 0; }
+        }
+    </style>
+</head>
+
+<body class="font-inter bg-poki-light min-h-screen">
+    <!-- Navigation Bar -->
+    <nav class="bg-white nav-shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-16">
+                <!-- Logo -->
+                <div class="flex items-center">
+                    <div class="flex-shrink-0 flex items-center">
+                        <img src="/assets/icon.svg" 
+                             alt="Be Tough Logo" 
+                             class="w-8 h-8 rounded-lg mr-3 object-cover">
+                        <span class="text-xl font-bold text-poki-dark">Be Tough</span>
+                    </div>
+                </div>
+                
+                <!-- Navigation Menu -->
+                <div class="hidden md:block">
+                    <div class="ml-10 flex items-baseline space-x-8">
+                        <a href="#" class="text-poki-dark hover:text-poki-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Home</a>
+                        <a href="#" class="text-poki-gray hover:text-poki-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Adventure</a>
+                        <a href="#" class="text-poki-gray hover:text-poki-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Puzzle</a>
+                        <a href="#" class="text-poki-gray hover:text-poki-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">Action</a>
+                        <a href="#" class="text-poki-gray hover:text-poki-primary px-3 py-2 rounded-md text-sm font-medium transition-colors">More Games</a>
+                    </div>
+                </div>
+                
+                <!-- Search -->
+                <div class="hidden md:block">
+                    <div class="relative">
+                        <input type="text" placeholder="Search games..." class="bg-gray-100 rounded-full px-4 py-2 pl-10 text-sm focus:outline-none focus:ring-2 focus:ring-poki-primary focus:bg-white transition-all">
+                        <i class="fas fa-search absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"></i>
+                    </div>
+                </div>
+                
+                <!-- Mobile menu button -->
+                <div class="md:hidden">
+                    <button class="text-poki-gray hover:text-poki-primary">
+                        <i class="fas fa-bars text-xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6">
+        <div class="grid grid-cols-12 gap-6">
+            <!-- Left Sidebar - Ad Space -->
+            <div class="col-span-2 hidden lg:block">
+                <div class="sticky top-24">
+                    <div class="ad-placeholder h-96 rounded-lg mb-6">
+                        <div class="text-center">
+                            <i class="fas fa-ad text-3xl mb-2"></i>
+                            <div>Advertisement</div>
+                            <div class="text-xs">160x600</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Main Game Area -->
+            <div class="col-span-12 lg:col-span-8">
+                <!-- Game Header -->
+                <div class="game-info-card p-6 mb-6 animate-fade-in">
+                    <div class="flex items-start gap-4">
+                        <!-- Game Icon -->
+                        <div class="flex-shrink-0">
+                            <img src="/assets/icon.svg" 
+                                 alt="Be Tough Game Icon" 
+                                 class="w-20 h-20 rounded-xl object-cover shadow-md">
+                        </div>
+                        
+                        <!-- Game Info -->
+                        <div class="flex-grow">
+                            <h1 class="text-2xl md:text-3xl font-bold text-poki-dark mb-2">
+                                Be Tough
+                            </h1>
+                            <p class="text-poki-gray mb-4 leading-relaxed">
+                                Rogue-like FPS: survive hordes of sinners, become the Judge, and thrive.
+                            </p>
+                            
+                            <!-- Game Tags -->
+                            <div class="flex flex-wrap gap-2 mb-4">
+                                <span class="px-3 py-1 bg-poki-primary text-white rounded-full text-sm font-medium">FPS</span>
+                                <span class="px-3 py-1 bg-poki-secondary text-white rounded-full text-sm font-medium">Roguelike</span>
+                                <span class="px-3 py-1 bg-poki-accent text-white rounded-full text-sm font-medium">Action</span>
+                                <span class="px-3 py-1 bg-gray-200 text-gray-700 rounded-full text-sm font-medium">PSX</span>
+                            </div>
+                            
+                            <!-- Share Button -->
+                            <div class="relative inline-block">
+                                <button id="shareBtn" class="flex items-center gap-2 px-4 py-2 bg-poki-primary text-white rounded-lg hover-scale transition-all duration-300">
+                                    <i class="fas fa-share-alt"></i>
+                                    <span class="font-medium">Share</span>
+                                </button>
+                                
+                                <!-- Share Dropdown -->
+                                <div id="shareDropdown" class="absolute top-full right-0 mt-2 w-48 bg-white rounded-xl shadow-xl opacity-0 invisible transition-all duration-300 z-50">
+                                    <div class="p-2">
+                                        <button onclick="shareToFacebook()" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-blue-50 transition-all duration-200 group">
+                                            <i class="fab fa-facebook text-blue-600 group-hover:scale-110 transition-transform"></i>
+                                            <span class="font-medium text-gray-700">Facebook</span>
+                                        </button>
+                                        <button onclick="shareToTwitter()" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-sky-50 transition-all duration-200 group">
+                                            <i class="fab fa-twitter text-sky-500 group-hover:scale-110 transition-transform"></i>
+                                            <span class="font-medium text-gray-700">Twitter</span>
+                                        </button>
+                                        <button onclick="shareToReddit()" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-orange-50 transition-all duration-200 group">
+                                            <i class="fab fa-reddit text-orange-600 group-hover:scale-110 transition-transform"></i>
+                                            <span class="font-medium text-gray-700">Reddit</span>
+                                        </button>
+                                        <button onclick="copyLink()" class="w-full flex items-center gap-3 px-4 py-3 rounded-lg hover:bg-gray-50 transition-all duration-200 group">
+                                            <i class="fas fa-link text-gray-600 group-hover:scale-110 transition-transform"></i>
+                                            <span class="font-medium text-gray-700">Copy Link</span>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Game Container -->
+                <div class="game-container relative animate-slide-up">
+                    <!-- Game Preview State -->
+                    <div id="gamePreview" class="bg-gradient-to-br from-gray-900 to-gray-800 h-96 flex items-center justify-center">
+                        <div class="text-center text-white max-w-lg px-6">
+                            <div class="mb-6">
+                                <div class="text-6xl mb-4 detective-loading">
+                                    <i class="fas fa-search text-poki-primary"></i>
+                                </div>
+                                <div class="text-4xl mb-6 animate-bounce-slow">
+                                    <i class="fas fa-dog text-yellow-400"></i>
+                                </div>
+                            </div>
+                            
+                            <h3 class="text-2xl font-bold mb-3 text-yellow-400">
+                                Ready to survive the hordes?
+                            </h3>
+                            <p class="text-lg text-gray-300 mb-6 leading-relaxed">
+                                Become the Judge of Sinners and grow stronger each run.
+                            </p>
+                            
+                            <button id="playButton" class="group relative px-8 py-3 bg-poki-primary text-white font-bold text-lg rounded-lg hover-scale transition-all duration-300 shadow-lg">
+                                <i class="fas fa-play mr-2 group-hover:translate-x-1 transition-transform"></i>
+                                Start Game
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Loading State -->
+                    <div id="gameLoader" class="bg-gradient-to-br from-gray-900 to-gray-800 h-96 items-center justify-center p-8 hidden">
+                        <div class="text-center text-white max-w-md mx-auto">
+                            <div class="text-4xl mb-4 detective-loading">
+                                <i class="fas fa-search text-poki-primary"></i>
+                            </div>
+                            
+                            <h3 class="text-xl font-bold mb-4 text-yellow-400">
+                                Loading Be Tough...
+                            </h3>
+                            
+                            <!-- Progress Bar -->
+                            <div class="w-full bg-gray-700 rounded-full h-2 mb-4 overflow-hidden">
+                                <div id="progressFill" class="progress-gradient h-full rounded-full transition-all duration-300" style="width: 0%"></div>
+                            </div>
+                            
+                            <p id="loadingTips" class="text-gray-300 animate-pulse-slow text-sm">
+                                Sharpening the blade...
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <!-- Game Frame -->
+                    <iframe 
+                        id="gameFrame"
+                        src=""
+                        class="w-full h-96 border-0 hidden"
+                        allowfullscreen
+                        allow="autoplay; fullscreen"
+                        onload="handleGameLoaded()">
+                    </iframe>
+                    
+                    <!-- Game Controls -->
+                    <div id="gameControls" class="absolute top-4 right-4 flex gap-2 hidden">
+                        <button onclick="toggleFullscreen()" class="bg-black bg-opacity-50 text-white p-2 rounded-lg hover:bg-opacity-70 transition-all duration-300">
+                            <i class="fas fa-expand"></i>
+                        </button>
+                        <button onclick="refreshGame()" class="bg-black bg-opacity-50 text-white p-2 rounded-lg hover:bg-opacity-70 transition-all duration-300">
+                            <i class="fas fa-redo"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Game Description -->
+                <div class="game-info-card p-6 mt-6 animate-slide-up">
+                    <h2 class="text-2xl font-bold text-poki-dark mb-4 flex items-center gap-2">
+                        <i class="fas fa-info-circle text-poki-primary"></i>
+                        About This Game
+                    </h2>
+                    
+                    <div class="prose max-w-none text-gray-700">
+                        <p class="mb-4 text-lg leading-relaxed">
+                            <strong>Be Tough</strong> is a rogue-like FPS where classic PSX-era feel meets modern progression. You are the Judge of Sinners—survive relentless waves, master your timing, and hunt the legendary sinner while growing stronger through upgrades.
+                        </p>
+                        
+                        <p class="mb-6 leading-relaxed">
+                            String together quick light attacks or hold to charge a heavy strike for devastating damage. Listen carefully—sound cues warn you when enemies are closing in. Restore health, stack powerful upgrades, and push deeper with each run to thrive against the horde.
+                        </p>
+                        
+                        <!-- Game Features -->
+                        <div class="bg-gray-50 rounded-xl p-6">
+                            <h3 class="text-xl font-bold text-poki-dark mb-4 flex items-center gap-2">
+                                <i class="fas fa-star text-yellow-500"></i>
+                                Game Features
+                            </h3>
+                            <div class="grid md:grid-cols-2 gap-4">
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-dog text-poki-primary mt-1"></i>
+                                    <span>Fast melee combat with light combos and charged heavy attacks</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-search text-poki-secondary mt-1"></i>
+                                    <span>Rogue-like upgrades that scale stronger every level</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-volume-up text-poki-accent mt-1"></i>
+                                    <span>Tense audio cues and a gothic PSX-inspired vibe</span>
+                                </div>
+                                <div class="flex items-start gap-3">
+                                    <i class="fas fa-mouse-pointer text-purple-600 mt-1"></i>
+                                    <span>WASD movement and mouse aiming; play instantly in browser</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Right Sidebar - Ad Space -->
+            <div class="col-span-2 hidden lg:block">
+                <div class="sticky top-24">
+                    <div class="ad-placeholder h-96 rounded-lg mb-6">
+                        <div class="text-center">
+                            <i class="fas fa-ad text-3xl mb-2"></i>
+                            <div>Advertisement</div>
+                            <div class="text-xs">160x600</div>
+                        </div>
+                    </div>
+                    
+                    <!-- Related Games -->
+                    <div class="bg-white rounded-lg p-4 shadow-sm">
+                        <h3 class="font-bold text-poki-dark mb-4">Related Games</h3>
+                        <div class="space-y-3">
+                            <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <div class="w-10 h-10 bg-gradient-to-br from-blue-400 to-purple-500 rounded-lg"></div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-medium text-gray-900 truncate">Mystery Game</div>
+                                    <div class="text-xs text-gray-500">Adventure</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <div class="w-10 h-10 bg-gradient-to-br from-green-400 to-blue-500 rounded-lg"></div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-medium text-gray-900 truncate">Detective Story</div>
+                                    <div class="text-xs text-gray-500">Puzzle</div>
+                                </div>
+                            </div>
+                            <div class="flex items-center gap-3 p-2 rounded-lg hover:bg-gray-50 cursor-pointer">
+                                <div class="w-10 h-10 bg-gradient-to-br from-yellow-400 to-red-500 rounded-lg"></div>
+                                <div class="flex-1 min-w-0">
+                                    <div class="text-sm font-medium text-gray-900 truncate">Animal Quest</div>
+                                    <div class="text-xs text-gray-500">Adventure</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed top-6 right-6 bg-white px-6 py-4 rounded-xl shadow-2xl transform translate-x-full transition-transform duration-300 z-50">
+        <div class="flex items-center gap-3">
+            <i class="fas fa-check-circle text-green-600"></i>
+            <span class="font-medium text-gray-800"></span>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
+
